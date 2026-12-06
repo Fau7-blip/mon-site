@@ -1,0 +1,336 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pourquoi l'événementiel ?</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;800&display=swap">
+<style>
+/* Concept : un récit en quatre soirées. Une grande ligne de lecture verticale, chaque événement a son mot-émotion géant et sa couleur. Photos en couleur avec un décalage coloré derrière. */
+:root {
+  --ink: #0b0b0b;
+  --ink-2: #171717;
+  --line: #2b2b2b;
+  --white: #ffffff;
+  --muted: #c4c4c4;
+  --mint: #1ff091;
+  --sun: #f5ee00;
+  --fire: #ff6a1a;
+  --candy: #ff9ccb;
+  --f-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+  --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--f-body);
+  font-size: 17px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  overflow-x: hidden;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--ink); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+.wrap { max-width: 1240px; margin-inline: auto; }
+
+.display { font-family: var(--f-display); text-transform: uppercase; font-weight: 400; line-height: 1.08; letter-spacing: .005em; text-wrap: balance; margin: 0; }
+.eyebrow { font-size: .76rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; color: var(--candy); margin: 0; }
+.q { color: var(--candy); }
+
+/* header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--ink); border-bottom: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.top .wrap { display: flex; align-items: center; min-height: 56px; }
+.mark { font-family: var(--f-display); font-size: 1.5rem; letter-spacing: .02em; background: var(--mint); color: var(--ink); padding: .1rem .55rem; text-decoration: none; flex: none; }
+.nav { display: flex; gap: 1.3rem; overflow-x: auto; scrollbar-width: none; min-width: 0; margin-left: 1.8rem; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { text-decoration: none; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; padding: .4rem 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-color: var(--sun); }
+
+/* photos */
+.shot { margin: 0; position: relative; background: var(--ink-2); overflow: hidden; }
+.shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s ease; }
+.shot:hover img { transform: scale(1.04); }
+.offset { box-shadow: 14px 14px 0 var(--acc, var(--mint)); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(1.8rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+.hero h1 { font-size: clamp(2.9rem, 7.2vw, 6.6rem); line-height: 1.04; margin: 1.1rem 0 1.5rem; }
+.hero h1 em { font-style: normal; color: var(--mint); }
+.hero .intro { font-size: clamp(1.1rem, 1.7vw, 1.4rem); color: var(--muted); max-width: 46ch; margin: 0 0 1.8rem; }
+.who { display: inline-flex; flex-direction: column; gap: .15rem; border-left: 5px solid var(--sun); padding-left: 1rem; }
+.who strong { font-family: var(--f-display); font-weight: 400; font-size: 1.7rem; text-transform: uppercase; letter-spacing: .02em; line-height: 1.2; }
+.who span { color: var(--candy); font-weight: 600; font-size: 1.25rem; }
+.hero .shot { aspect-ratio: 4 / 5; --acc: var(--fire); }
+
+/* bandeau */
+.ticker { background: var(--sun); color: var(--ink); overflow: hidden; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+.ticker-track { display: flex; width: max-content; animation: slide 40s linear infinite; }
+.ticker-track span { font-family: var(--f-display); text-transform: uppercase; font-size: clamp(1.3rem, 2.4vw, 2rem); padding: .55rem 1.4rem; white-space: nowrap; }
+.ticker-track span::after { content: "✦"; margin-left: 2.8rem; color: var(--fire); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* manifeste */
+.manifest { padding-block: clamp(3.5rem, 8vw, 7rem); }
+.manifest p { font-family: var(--f-display); text-transform: uppercase; font-size: clamp(1.8rem, 4.4vw, 3.6rem); line-height: 1.18; max-width: 24ch; margin: 0; text-wrap: balance; }
+.manifest p span.m { color: var(--mint); }
+.manifest p span.s { color: var(--sun); }
+.manifest p span.c { color: var(--candy); }
+.manifest p span.f { color: var(--fire); }
+
+/* chapitres */
+.chap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(3rem, 7vw, 6rem); border-top: 1px solid var(--line); scroll-margin-top: 70px; }
+.chap.rev .chap-text { order: 2; }
+.chap-text { min-width: 0; }
+.chap-word { font-size: clamp(2.8rem, 7vw, 5.6rem); color: var(--acc); line-height: 1.1; margin: 1rem 0 1.5rem; overflow-wrap: normal; word-break: keep-all; }
+.chap-text p.t { font-size: clamp(1.1rem, 1.6vw, 1.32rem); margin: 0 0 1rem; max-width: 40ch; }
+.chap-text .ev { display: inline-block; margin-top: .6rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; font-size: .76rem; background: var(--acc); color: var(--ink); padding: .4rem .8rem; }
+.cluster { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; min-width: 0; padding-right: 14px; padding-bottom: 14px; }
+.cluster .shot { box-shadow: 14px 14px 0 var(--acc); }
+.cluster .big { grid-column: span 2; aspect-ratio: var(--ar, 4 / 5); }
+.cluster .sm { aspect-ratio: 1 / 1; box-shadow: none; }
+.cluster .wide { grid-column: span 2; aspect-ratio: 16 / 9; box-shadow: none; }
+
+
+/* volets */
+.reasons { padding-block: 0 clamp(3rem, 7vw, 6rem); }
+.reasons .sec-head { display: grid; gap: 1rem; margin-bottom: clamp(1.6rem, 4vw, 3rem); }
+.reasons-title { font-size: clamp(2.4rem, 6.4vw, 5.2rem); line-height: 1.1; }
+.reasons-sub { margin: 0; color: var(--muted); max-width: 56ch; font-size: clamp(1.05rem, 1.5vw, 1.25rem); }
+.volets { border-top: 1px solid var(--line); }
+.volet { border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
+.volet summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding-block: 1.5rem; }
+.volet summary::-webkit-details-marker { display: none; }
+.v-head { display: grid; gap: .35rem; min-width: 0; }
+.v-title { font-size: clamp(2rem, 5.4vw, 4.4rem); color: var(--acc); line-height: 1.1; transition: transform .25s ease; }
+.volet summary:hover .v-title { transform: translateX(8px); }
+.v-hint { color: var(--muted); font-weight: 600; font-size: .95rem; letter-spacing: .04em; }
+.v-icon { width: 2.8rem; height: 2.8rem; background: var(--acc); color: var(--ink); display: grid; place-items: center; font-family: var(--f-display); font-size: 1.8rem; line-height: 1; }
+.v-icon::after { content: "+"; }
+.volet[open] .v-icon::after { content: "\2212"; }
+.v-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-bottom: clamp(2rem, 5vw, 3.5rem); }
+.v-text p.t { font-size: clamp(1.1rem, 1.6vw, 1.32rem); margin: 0 0 1.1rem; max-width: 40ch; }
+
+/* cap affaires */
+.cap { background: var(--ink-2); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); padding-block: clamp(3.5rem, 8vw, 7rem); scroll-margin-top: 56px; }
+.cap h2 { font-size: clamp(2.6rem, 7vw, 5.6rem); line-height: 1.08; margin: 1rem 0 1.4rem; }
+.cap h2 em { font-style: normal; color: var(--sun); }
+.cap .lead { font-size: clamp(1.1rem, 1.7vw, 1.4rem); color: var(--muted); max-width: 58ch; margin: 0; }
+.picker { margin-top: clamp(2.2rem, 5vw, 3.8rem); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 0; }
+.p-left { background: var(--sun); color: var(--ink); padding: clamp(20px, 3vw, 40px); }
+.p-left h3 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.1; margin-bottom: .7rem; }
+.p-left p { margin: 0 0 1.2rem; font-weight: 500; }
+.p-opts { display: grid; gap: .5rem; }
+.opt { font: inherit; text-align: left; font-weight: 700; padding: .8rem 1rem; background: transparent; color: var(--ink); border: 2px solid var(--ink); cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; transition: background .2s, color .2s; }
+.opt::after { content: "→"; }
+.opt:hover { background: var(--fire); }
+.opt[aria-pressed="true"] { background: var(--ink); color: var(--sun); }
+.p-right { background: var(--ink); box-shadow: inset 0 0 0 1px var(--line); padding: clamp(20px, 3vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 1rem; min-width: 0; }
+.p-right h4 { margin: 0; font-size: .74rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--candy); }
+.p-right .res { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.12; color: var(--mint); margin: 0; }
+.p-right p { margin: 0; font-size: 1.1rem; max-width: 46ch; }
+.p-right .goal { color: var(--sun); font-weight: 600; }
+
+/* clôture */
+.outro { padding-block: clamp(4rem, 9vw, 8rem) clamp(2rem, 4vw, 3rem); }
+.outro p.big { font-family: var(--f-display); text-transform: uppercase; font-size: clamp(2.4rem, 7vw, 6rem); line-height: 1.12; margin: 0; max-width: 22ch; text-wrap: balance; }
+.outro p.big span { color: var(--candy); }
+.foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1.4rem; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+.foot strong { color: var(--white); }
+
+@media (max-width: 900px) {
+  .hero, .v-body, .picker { grid-template-columns: minmax(0, 1fr); }
+  .hero .shot { aspect-ratio: 4 / 4.6; max-width: 520px; margin-right: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker-track { animation: none; }
+  * { transition: none !important; }
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#haut" aria-label="Retour en haut">FB</a>
+    <nav class="nav" aria-label="Les raisons de ma passion">
+      <a href="#emerveiller">Émerveiller</a>
+      <a href="#reunir">Réunir</a>
+      <a href="#vibrer">Transmettre</a>
+      <a href="#transformer">Transformer</a>
+      <a href="#cap">Mon cap</a>
+    </nav>
+  </div>
+</header>
+
+<main id="haut">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Ma passion pour l'événementiel</p>
+        <h1 class="display">Une émotion, <em>ça s'organise</em><span class="q">.</span></h1>
+        <p class="intro">Ce site web a été conçu pour exprimer ma passion pour l'événementiel et plus particulièrement pour ces soirées où tout un public rit, vibre ou reste bouche bée.<br>Après mes études, j'aimerais être celle qui les organise.</p>
+        <div class="who"><span>Faustine Biard</span></div>
+      </div>
+      <figure class="shot offset"><img src="img/tour-de-noel.webp" alt="La Tour de Noël illuminée au marché de Noël d'Angers" width="1050" height="1400"></figure>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>S'émerveiller</span><span>Vibrer</span><span>Rire</span><span>Rêver</span><span>Se retrouver</span><span>Être fier</span>
+      <span>S'émerveiller</span><span>Vibrer</span><span>Rire</span><span>Rêver</span><span>Se retrouver</span><span>Être fier</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="manifest">
+      <p>Il y a des moments où l'on <span class="m">sort de son quotidien</span> : on <span class="c">vibre</span>, on <span class="s">retient son souffle</span>, on <span class="f">rit aux éclats</span>...<br>Derrière chaque événement, des équipes ont tout mis en œuvre pour transmettre une émotion.</p>
+    </div>
+
+    <section class="reasons" id="raisons">
+      <div class="sec-head">
+        <p class="eyebrow">Ce qui me fait vibrer</p>
+        <h2 class="display reasons-title">Les raisons de ma passion</h2>
+        <p class="reasons-sub">Marché de Noël, match de hockey, soirée stand-up, village de la Route du Rhum... Ce ne sont que des exemples d'événements vécus récemment qui illustrent, selon moi, quatre raisons d'aimer ce métier :</p>
+      </div>
+      <div class="volets">
+
+        <details class="volet" id="emerveiller" style="--acc: var(--mint)" open>
+          <summary><span class="v-head"><span class="v-title display">Voir les yeux briller</span><span class="v-hint">L'émerveillement</span></span><span class="v-icon" aria-hidden="true"></span></summary>
+          <div class="v-body">
+            <div class="v-text">
+              <p class="t">J'ai en tête les regards illuminés des visiteurs vers la Tour de Noël, et ceux admiratifs des gens qui s'arrêtent devant les bateaux de la Route du Rhum.</p>
+              <p class="t">C'est cette étincelle que j'aimerais créer dans le regard des individus.</p>
+            </div>
+            <div class="cluster">
+              <figure class="shot big" style="--ar: 4 / 5"><img src="img/tour-de-noel.webp" alt="La Tour de Noël illuminée au marché de Noël d'Angers" width="1050" height="1400"></figure>
+              <figure class="shot sm"><img src="img/IMG_1322.webp" alt="Voilier de course rouge amarré avant le départ de la Route du Rhum" loading="lazy" width="1050" height="1400"></figure>
+              <figure class="shot sm"><img src="img/IMG_1775.webp" alt="Grand sapin lumineux du marché de Noël" loading="lazy" width="1050" height="1400"></figure>
+            </div>
+          </div>
+        </details>
+
+        <details class="volet" id="reunir" style="--acc: var(--sun)">
+          <summary><span class="v-head"><span class="v-title display">Réunir les gens</span><span class="v-hint">Se retrouver, ensemble</span></span><span class="v-icon" aria-hidden="true"></span></summary>
+          <div class="v-body">
+            <div class="v-text">
+              <p class="t">Un soir de match, des centaines de personnes qui ne se connaissent pas se lèvent et chantent en même temps.</p>
+              <p class="t">Sur un marché de Noël ou dans un village sportif, on se croise, on discute.</p>
+              <p class="t">Un événement donne une raison de se retrouver et rassemble les personnes, ce qui renforce le sentiment de cohésion.</p>
+            </div>
+            <div class="cluster">
+              <figure class="shot big" style="--ar: 4 / 3"><img src="img/IMG_0950.webp" alt="Patinoire pleine pendant un match de hockey des Ducs d'Angers" loading="lazy" width="1400" height="1050"></figure>
+              <figure class="shot sm"><img src="img/IMG_1749.webp" alt="Foule devant les chalets du marché de Noël" loading="lazy" width="1050" height="1400"></figure>
+              <figure class="shot sm"><img src="img/IMG_1347.webp" alt="Visiteurs dans l'allée du village de la Route du Rhum" loading="lazy" width="1050" height="1400"></figure>
+            </div>
+          </div>
+        </details>
+
+        <details class="volet" id="vibrer" style="--acc: var(--candy)">
+          <summary><span class="v-head"><span class="v-title display">Transmettre des émotions</span><span class="v-hint">Les émotions fortes</span></span><span class="v-icon" aria-hidden="true"></span></summary>
+          <div class="v-body">
+            <div class="v-text">
+              <p class="t">Au Palace Comedy Club d'Angers, toute la salle rit. À l'Ice Park face aux Ducs d'Angers, le cœur bat plus vite avant chaque point marqué et le show à l'américaine s'impose.</p>
+              <p class="t">Ce sont des émotions et des expériences que l'on partage, et dont on reparle avec nos proches ensuite.</p>
+            </div>
+            <div class="cluster">
+              <figure class="shot big" style="--ar: 4 / 5"><img src="img/IMG_1624.webp" alt="La scène du Palace Comedy Club éclairée en rouge" loading="lazy" width="1050" height="1400"></figure>
+              <figure class="shot sm"><img src="img/IMG_1628.webp" alt="Humoristes sur la scène du Palace Comedy Club" loading="lazy" width="1050" height="1400" style="object-position: 50% 30%"></figure>
+              <figure class="shot sm"><img src="img/IMG_0934.webp" alt="Entrée des joueurs sur la glace sous des lumières bleues" loading="lazy" width="1050" height="1400"></figure>
+            </div>
+          </div>
+        </details>
+
+        <details class="volet" id="transformer" style="--acc: var(--fire)">
+          <summary><span class="v-head"><span class="v-title display">Transformer un lieu</span><span class="v-hint">La magie de la lumière</span></span><span class="v-icon" aria-hidden="true"></span></summary>
+          <div class="v-body">
+            <div class="v-text">
+              <p class="t">Une place publique, une patinoire, une petite salle : avec de la créativité et un peu d'imagination, un simple lieu devient un monde à part entière dédié à un événement.</p>
+              <p class="t">Le public ne voit pas tout le travail derrière.<br>J'adore l'idée d'être au cœur de cette transformation.</p>
+            </div>
+            <div class="cluster">
+              <figure class="shot big" style="--ar: 4 / 5"><img src="img/IMG_1343.webp" alt="Grande scène du village de la Route du Rhum au crépuscule" loading="lazy" width="1050" height="1400"></figure>
+              <figure class="shot wide"><img src="img/IMG_0956.webp" alt="Patinoire vue depuis les tribunes pendant un match" loading="lazy" width="1050" height="1400" style="object-position: 50% 58%"></figure>
+            </div>
+          </div>
+        </details>
+
+      </div>
+    </section>
+  </div>
+
+  <section class="cap" id="cap">
+    <div class="wrap">
+      <p class="eyebrow">Mon projet</p>
+      <h2 class="display">L'événementiel <em>d'affaires</em></h2>
+      <p class="lead">Du côté professionnel aussi, on peut ressentir des choses.<br>Un séminaire, un voyage incentive, un gala... :<br>On y va pour un objectif, mais on en garde surtout une expérience vécue.<br>Plus tard, je souhaiterais organiser ces événements pour que les équipes et les clients se sentent fiers, reconnus et partagent des souvenirs.</p>
+
+      <div class="picker">
+        <div class="p-left">
+          <h3 class="display">Quelle émotion ?</h3>
+          <p>Choisissez l'émotion que vous voulez faire ressentir.</p>
+          <div class="p-opts" id="p-opts"></div>
+        </div>
+        <div class="p-right" aria-live="polite">
+          <h4>Un événement qui peut la faire naître</h4>
+          <p class="display res" id="p-event"></p>
+          <p id="p-text"></p>
+          <h4>Ce que ça peut apporter à l'entreprise</h4>
+          <p class="goal" id="p-goal"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="outro">
+      <p class="big">Que chaque individu participe à une <span>expérience émotionnelle</span> à part entière.</p>
+      <div class="foot"><span><strong>Faustine Biard</strong></span></div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  var DATA = [
+    { k: 'L\'émerveillement', event: 'Lancement de produit', text: "Une révélation mise en scène, un moment de silence, puis le « waouh ». J'aimerais que les invités se souviennent du moment où ils ont découvert le produit.", goal: "Une marque qu'on associe à un souvenir fort." },
+    { k: 'La fierté', event: 'Convention d\'entreprise', text: "Réunir tout le monde au même endroit, fêter les réussites et donner aux équipes l'envie de continuer ensemble.", goal: "Des collaborateurs engagés et fiers de leur entreprise." },
+    { k: 'La complicité', event: 'Séminaire et team building', text: "Un défi à plusieurs, des rires, des services qui ne se croisent jamais et qui se découvrent autour d'un même moment.", goal: "Des équipes plus soudées." },
+    { k: 'La reconnaissance', event: 'Soirée clients', text: "Faire sentir à chaque invité qu'il compte, avec un bel accueil, un lieu bien choisi et un moment partagé avec l'équipe.", goal: "Des clients fidèles, qui ont envie de continuer l'aventure." },
+    { k: 'La curiosité', event: 'Salon et congrès', text: "Un parcours qui donne envie d'aller plus loin, des rencontres inattendues et le plaisir de découvrir du nouveau.", goal: "Des contacts utiles et une marque qui se fait connaître." }
+  ];
+  var opts = document.getElementById('p-opts');
+  function show(i) {
+    var d = DATA[i];
+    document.getElementById('p-event').textContent = d.event;
+    document.getElementById('p-text').textContent = d.text;
+    document.getElementById('p-goal').textContent = d.goal;
+    Array.prototype.forEach.call(opts.children, function (c, j) { c.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+  }
+  DATA.forEach(function (d, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.textContent = d.k;
+    b.addEventListener('click', function () { show(i); });
+    opts.appendChild(b);
+  });
+  show(0);
+  var volets = document.querySelectorAll('.volet');
+  Array.prototype.forEach.call(volets, function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) Array.prototype.forEach.call(volets, function (o) { if (o !== d) o.open = false; });
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.nav a'), function (a) {
+    a.addEventListener('click', function (e) {
+      var t = document.querySelector(a.getAttribute('href'));
+      if (t && t.tagName === 'DETAILS') { t.open = true; }
+    });
+  });
+})();
+</script>
+</body></html>
